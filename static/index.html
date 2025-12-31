@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation System | AI-Powered Agriculture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        /* Ensure styles load even if CSS file fails */
+        body { margin: 0; padding: 20px; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌾 Crop Recommendation System</h1>
+            <p class="subtitle">Get AI-powered crop recommendations based on soil and weather conditions</p>
+            <div style="margin-top: 20px; font-size: 0.9em; opacity: 0.9; position: relative; z-index: 2;">🤖 Powered by Machine Learning</div>
+        </header>
+
+        <div class="form-container">
+            <div class="form-section-title">Enter Soil & Weather Data</div>
+            <form id="cropForm">
+                <div class="form-grid">
+                    <div class="form-group tooltip">
+                        <label for="n_soil">
+                            <span class="label-icon">🌱</span>
+                            Nitrogen (N) in Soil
+                        </label>
+                        <input type="number" id="n_soil" name="n_soil" step="1" min="0" max="150" placeholder="Enter N value" required>
+                        <span class="input-hint">Range: 0-150</span>
+                        <span class="tooltiptext">Nitrogen is essential for leaf growth and green color</span>
+                    </div>
+
+                    <div class="form-group tooltip">
+                        <label for="p_soil">
+                            <span class="label-icon">🌿</span>
+                            Phosphorus (P) in Soil
+                        </label>
+                        <input type="number" id="p_soil" name="p_soil" step="1" min="0" max="150" placeholder="Enter P value" required>
+                        <span class="input-hint">Range: 0-150</span>
+                        <span class="tooltiptext">Phosphorus helps with root development and flowering</span>
+                    </div>
+
+                    <div class="form-group tooltip">
+                        <label for="k_soil">
+                            <span class="label-icon">🍃</span>
+                            Potassium (K) in Soil
+                        </label>
+                        <input type="number" id="k_soil" name="k_soil" step="1" min="0" max="150" placeholder="Enter K value" required>
+                        <span class="input-hint">Range: 0-150</span>
+                        <span class="tooltiptext">Potassium improves overall plant health and disease resistance</span>
+                    </div>
+
+                    <div class="form-group tooltip">
+                        <label for="temperature">
+                            <span class="label-icon">🌡️</span>
+                            Temperature (°C)
+                        </label>
+                        <input type="number" id="temperature" name="temperature" step="0.1" min="0" max="50" placeholder="Enter temperature" required>
+                        <span class="input-hint">Range: 0-50°C</span>
+                        <span class="tooltiptext">Average temperature affects crop growth and yield</span>
+                    </div>
+
+                    <div class="form-group tooltip">
+                        <label for="humidity">
+                            <span class="label-icon">💧</span>
+                            Humidity (%)
+                        </label>
+                        <input type="number" id="humidity" name="humidity" step="0.1" min="0" max="100" placeholder="Enter humidity" required>
+                        <span class="input-hint">Range: 0-100%</span>
+                        <span class="tooltiptext">Humidity level influences water needs and disease risk</span>
+                    </div>
+
+                    <div class="form-group tooltip">
+                        <label for="ph">
+                            <span class="label-icon">⚗️</span>
+                            pH Level
+                        </label>
+                        <input type="number" id="ph" name="ph" step="0.1" min="0" max="14" placeholder="Enter pH value" required>
+                        <span class="input-hint">Range: 0-14</span>
+                        <span class="tooltiptext">Soil pH affects nutrient availability (6.0-7.5 is ideal)</span>
+                    </div>
+
+                    <div class="form-group full-width tooltip">
+                        <label for="rainfall">
+                            <span class="label-icon">🌧️</span>
+                            Rainfall (mm)
+                        </label>
+                        <input type="number" id="rainfall" name="rainfall" step="0.1" min="0" max="500" placeholder="Enter rainfall amount" required>
+                        <span class="input-hint">Range: 0-500 mm</span>
+                        <span class="tooltiptext">Annual or seasonal rainfall determines irrigation needs</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn pulse" id="submitBtn">
+                    <span class="btn-text">🚀 Get Crop Recommendation</span>
+                    <span class="btn-loader" id="loader"></span>
+                </button>
+            </form>
+        </div>
+
+        <div id="resultContainer" class="result-container hidden">
+            <div class="result-card">
+                <h2><span>✨</span> Recommended Crop</h2>
+                <div class="prediction-result">
+                    <div class="main-prediction" id="mainPrediction"></div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidenceFill"></div>
+                    </div>
+                    <p class="confidence-text" id="confidenceText"></p>
+                </div>
+            </div>
+
+            <div class="alternative-crops">
+                <h3><span>💡</span> Alternative Recommendations</h3>
+                <div class="alternatives-list" id="alternativesList"></div>
+            </div>
+        </div>
+
+        <div id="errorContainer" class="error-container hidden">
+            <div class="error-message" id="errorMessage"></div>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
+
